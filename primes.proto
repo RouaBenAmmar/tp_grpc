@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package primes;
+
+service PrimeService {
+  // Appel normal : Requête / Réponse
+  rpc IsPrime (PrimeRequest) returns (IsPrimeReply);
+
+  // Diffusion (Stream) du serveur au client
+  rpc FirstPrime (FirstPrimeRequest) returns (stream PrimeNumberReply);
+}
+
+message PrimeRequest {
+  int64 n = 1;
+}
+
+message IsPrimeReply {
+  int64 n = 1;
+  bool is_prime = 2;
+  string factorization = 3; // Exemple : "100=2*2*5*5" si non premier
+}
+
+message FirstPrimeRequest {
+  int64 n = 1;
+}
+
+message PrimeNumberReply {
+  int64 index = 1; // 1 à n
+  int64 value = 2; // Nombre premier trouvé
+}
